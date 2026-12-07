@@ -1,7 +1,3 @@
-Index
- · HTML
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,7 +36,7 @@ Index
   <div id="fade"></div>
   <div id="msg"><div>This scene isn't built yet!<br><button id="back">Go back</button></div></div>
 </div>
- 
+
 <script>
 // x, y, w, h are percentages of the image. goTo is the id of the next scene.
 const scenes = {
@@ -66,18 +62,35 @@ const scenes = {
       { x: 41, y: 29, w: 24, h: 66, goTo: "apple_pie",    label: "You should make apple pie" },
       { x: 73, y: 29, w: 25, h: 68, goTo: "did_you_eat",  label: "Wait! Did you eat?" }
     ]
+  },
+
+  // ---- "Wait! Did you eat?" branch ----
+  did_you_eat: {
+    image: "did_you_eat.jpeg",
+    hotspots: [
+      // the painted yellow "next" arrow
+      { x: 76, y: 75, w: 16, h: 15, goTo: "breakfast_options", label: "Next" }
+    ]
+  },
+  breakfast_options: {
+    image: "breakfast_options.png",
+    hotspots: [
+      { x: 18, y: 38, w: 33, h: 36, goTo: "pancakes",   label: "What about pancakes?" },
+      { x: 58, y: 38, w: 32, h: 35, goTo: "eggs_toast", label: "What about eggs and toast?" }
+    ]
   }
-  // Next scenes to add: whats_that, apple_pie, did_you_eat, then the endings
+
+  // Still to add: whats_that, apple_pie, pancakes, eggs_toast, then the endings
 };
- 
+
 const game = document.getElementById("game");
 const img = document.getElementById("scene");
 const fade = document.getElementById("fade");
 const msg = document.getElementById("msg");
 let current = "title", previous = "title";
- 
+
 if (location.search.includes("debug")) game.classList.add("debug");
- 
+
 function show(id) {
   const scene = scenes[id];
   if (!scene) { msg.style.display = "flex"; return; }
@@ -106,11 +119,15 @@ function show(id) {
     fade.classList.remove("on");
   }, 250);
 }
- 
+
 document.getElementById("back").addEventListener("click", () => { msg.style.display = "none"; });
- 
+
 // start
 img.src = scenes.title.image;
+show("title");
+</script>
+</body>
+</html>
 show("title");
 </script>
 </body>
