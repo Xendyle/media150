@@ -1,0 +1,117 @@
+Index
+ · HTML
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picnic-Panic</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1c1c1c; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game { position: relative; width: min(100vw, 900px); line-height: 0; }
+  #scene { width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+  .hotspot { position: absolute; cursor: pointer; border-radius: 12px;
+             transition: box-shadow .15s, background .15s; }
+  .hotspot:hover, .hotspot:focus-visible {
+    background: rgba(255, 255, 255, .18);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .85);
+    outline: none;
+  }
+  .hotspot.textbtn { background: #fff; border: 3px solid #000 !important; color: #000;
+    font: 600 clamp(14px, 2.6vw, 22px)/1 "Comic Sans MS", "Chalkboard SE", sans-serif;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.35); }
+  .hotspot.textbtn:hover, .hotspot.textbtn:focus-visible { background: #ffe66b; box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
+  /* add ?debug to the URL to see the boxes */
+  .debug .hotspot { background: rgba(255, 0, 0, .3); outline: 2px solid red; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0;
+          pointer-events: none; transition: opacity .25s; }
+  #fade.on { opacity: 1; }
+  #msg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+         background: rgba(0,0,0,.75); color: #fff; font: 20px/1.4 sans-serif; text-align: center; padding: 20px; }
+  #msg button { margin-top: 12px; font-size: 16px; padding: 8px 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="game">
+  <img id="scene" alt="">
+  <div id="fade"></div>
+  <div id="msg"><div>This scene isn't built yet!<br><button id="back">Go back</button></div></div>
+</div>
+ 
+<script>
+// x, y, w, h are percentages of the image. goTo is the id of the next scene.
+const scenes = {
+  title: {
+    image: "images/title.jpeg",
+    hotspots: [
+      { x: 5, y: 29, w: 42, h: 13, goTo: "intro", label: "Start Game" }
+    ]
+  },
+  intro: {
+    image: "images/intro.png",
+    // no painted button here, so the whole screen advances (like clicking through dialogue)
+    hotspots: [
+      { x: 0, y: 0, w: 100, h: 100, goTo: "options", label: "Continue", nohover: true },
+      // visible Next button, sits in the empty bottom-right of the dialogue box
+      { x: 80, y: 82, w: 14, h: 8, goTo: "options", text: "Next ▶" }
+    ]
+  },
+  options: {
+    image: "images/options.png",
+    hotspots: [
+      { x: 9,  y: 31, w: 25, h: 65, goTo: "whats_that",   label: "What's that?" },
+      { x: 41, y: 29, w: 24, h: 66, goTo: "apple_pie",    label: "You should make apple pie" },
+      { x: 73, y: 29, w: 25, h: 68, goTo: "did_you_eat",  label: "Wait! Did you eat?" }
+    ]
+  }
+  // Next scenes to add: whats_that, apple_pie, did_you_eat, then the endings
+};
+ 
+const game = document.getElementById("game");
+const img = document.getElementById("scene");
+const fade = document.getElementById("fade");
+const msg = document.getElementById("msg");
+let current = "title", previous = "title";
+ 
+if (location.search.includes("debug")) game.classList.add("debug");
+ 
+function show(id) {
+  const scene = scenes[id];
+  if (!scene) { msg.style.display = "flex"; return; }
+  fade.classList.add("on");
+  setTimeout(() => {
+    previous = current; current = id;
+    img.src = scene.image;
+    game.querySelectorAll(".hotspot").forEach(h => h.remove());
+    scene.hotspots.forEach(h => {
+      const b = document.createElement("button");
+      b.className = "hotspot";
+      b.setAttribute("aria-label", h.label || h.goTo);
+      Object.assign(b.style, {
+        left: h.x + "%", top: h.y + "%", width: h.w + "%", height: h.h + "%",
+        border: "none", background: "transparent", padding: 0
+      });
+      if (h.nohover) b.style.boxShadow = "none";
+      if (h.text) {
+        b.classList.add("textbtn");
+        b.textContent = h.text;
+        b.style.border = ""; b.style.background = "";
+      }
+      b.addEventListener("click", () => show(h.goTo));
+      game.appendChild(b);
+    });
+    fade.classList.remove("on");
+  }, 250);
+}
+ 
+document.getElementById("back").addEventListener("click", () => { msg.style.display = "none"; });
+ 
+// start
+img.src = scenes.title.image;
+show("title");
+</script>
+</body>
+</html>
