@@ -5,6 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xendyle Media 150 Class</title>
 
+.title-box {
+    display: inline-block;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.95),
+        rgba(200,162,255,0.9)
+    );
+
+    padding: 18px 35px;
+    border-radius: 25px;
+
+    border: 3px solid white;
+
+    color: #3b2a66;
+
+    box-shadow:
+        0 0 15px white,
+        0 0 30px #c8a2ff,
+        0 0 45px #9370db;
+}
     <style>
         body {
             color: rgb(24, 24, 60);
@@ -65,7 +85,11 @@
 
     <div class="container">
 
-        <h1>Welcome to the Webpage of Xendyle.Media150</h1>
+  <h1>
+    <span class="title-box">
+        ✨ Welcome to the Webpage of Xendyle.Media150 ✨
+    </span>
+</h1>
 
 
         <div class="description">
