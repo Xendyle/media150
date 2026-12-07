@@ -22,6 +22,11 @@
   .hotspot.textbtn:hover, .hotspot.textbtn:focus-visible { background: #ffe66b; box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
   /* add ?debug to the URL to see the boxes */
   .debug .hotspot { background: rgba(255, 0, 0, .3); outline: 2px solid red; }
+  #hud { position: absolute; top: 2%; left: 2%; z-index: 5; pointer-events: none; line-height: 1;
+         font: 700 clamp(16px, 3vw, 26px) "Comic Sans MS", "Chalkboard SE", sans-serif;
+         color: #fff; background: rgba(0,0,0,.55); padding: 6px 12px; border-radius: 10px; display: none; }
+  #hud.pop { animation: pop .4s; }
+  @keyframes pop { 30% { transform: scale(1.35); background: rgba(200,0,0,.85); } }
   #fade { position: absolute; inset: 0; background: #000; opacity: 0;
           pointer-events: none; transition: opacity .25s; }
   #fade.on { opacity: 1; }
@@ -33,12 +38,20 @@
 <body>
 <div id="game">
   <img id="scene" alt="">
+  <div id="hud"></div>
   <div id="fade"></div>
   <div id="msg"><div>This scene isn't built yet!<br><button id="back">Go back</button></div></div>
 </div>
 
 <script>
 // x, y, w, h are percentages of the image. goTo is the id of the next scene.
+//
+// STRIKES:
+//  - add  strike: 1  to any hotspot that should give the player a strike (e.g. the real-photo choice)
+//  - a scene with  routeByStrikes  isn't shown; it sends the player to an ending based on their strikes.
+//    It picks the first entry where strikes <= max. See the example at the bottom of the scenes list.
+//  - add  restart: true  to a "play again" hotspot to reset strikes to 0.
+let strikes = 0;
 const scenes = {
   title: {
     image: "title.jpeg",
@@ -78,9 +91,33 @@ const scenes = {
       { x: 18, y: 38, w: 33, h: 36, goTo: "pancakes",   label: "What about pancakes?" },
       { x: 58, y: 38, w: 32, h: 35, goTo: "eggs_toast", label: "What about eggs and toast?" }
     ]
+  },
+
+  pancakes: {
+    image: "pancakes.jpeg",
+    hotspots: [
+      // no painted button on this art, so there's a Next button in the bottom-right
+      { x: 80, y: 87, w: 14, h: 8, goTo: "after_pancakes", text: "Next ▶" }
+    ]
+  },
+  eggs_toast: {
+    image: "eggs_toast.jpeg",
+    hotspots: [
+      { x: 80, y: 87, w: 14, h: 8, goTo: "after_eggs_toast", text: "Next ▶" }
+    ]
   }
 
-  // Still to add: whats_that, apple_pie, pancakes, eggs_toast, then the endings
+  // EXAMPLE of the ending router (rename the targets to your real ending scenes):
+  // endings: {
+  //   routeByStrikes: [
+  //     { max: 0, goTo: "ending_best" },
+  //     { max: 1, goTo: "ending_ok" },
+  //     { max: 2, goTo: "ending_bad" },
+  //     { max: 99, goTo: "ending_worst" }
+  //   ]
+  // },
+
+  // Still to add: whats_that, apple_pie, after_pancakes, after_eggs_toast, then the endings
 };
 
 const game = document.getElementById("game");
@@ -91,8 +128,19 @@ let current = "title", previous = "title";
 
 if (location.search.includes("debug")) game.classList.add("debug");
 
+const hud = document.getElementById("hud");
+function updateHud(pop) {
+  hud.style.display = strikes > 0 ? "block" : "none";
+  hud.textContent = "Strikes: " + "✖".repeat(strikes);
+  if (pop) { hud.classList.remove("pop"); void hud.offsetWidth; hud.classList.add("pop"); }
+}
+
 function show(id) {
   const scene = scenes[id];
+  if (scene && scene.routeByStrikes) {
+    const r = scene.routeByStrikes.find(r => strikes <= r.max);
+    return show(r.goTo);
+  }
   if (!scene) { msg.style.display = "flex"; return; }
   fade.classList.add("on");
   setTimeout(() => {
@@ -113,7 +161,11 @@ function show(id) {
         b.textContent = h.text;
         b.style.border = ""; b.style.background = "";
       }
-      b.addEventListener("click", () => show(h.goTo));
+      b.addEventListener("click", () => {
+        if (h.restart) { strikes = 0; updateHud(false); }
+        if (h.strike) { strikes += h.strike; updateHud(true); }
+        show(h.goTo);
+      });
       game.appendChild(b);
     });
     fade.classList.remove("on");
@@ -124,10 +176,6 @@ document.getElementById("back").addEventListener("click", () => { msg.style.disp
 
 // start
 img.src = scenes.title.image;
-show("title");
-</script>
-</body>
-</html>
 show("title");
 </script>
 </body>
