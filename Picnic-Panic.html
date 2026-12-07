@@ -45,13 +45,13 @@ Index
 // x, y, w, h are percentages of the image. goTo is the id of the next scene.
 const scenes = {
   title: {
-    image: "images/title.jpeg",
+    image: "title.jpeg",
     hotspots: [
       { x: 5, y: 29, w: 42, h: 13, goTo: "intro", label: "Start Game" }
     ]
   },
   intro: {
-    image: "images/intro.png",
+    image: "intro.png",
     // no painted button here, so the whole screen advances (like clicking through dialogue)
     hotspots: [
       { x: 0, y: 0, w: 100, h: 100, goTo: "options", label: "Continue", nohover: true },
@@ -60,7 +60,7 @@ const scenes = {
     ]
   },
   options: {
-    image: "images/options.png",
+    image: "options.png",
     hotspots: [
       { x: 9,  y: 31, w: 25, h: 65, goTo: "whats_that",   label: "What's that?" },
       { x: 41, y: 29, w: 24, h: 66, goTo: "apple_pie",    label: "You should make apple pie" },
