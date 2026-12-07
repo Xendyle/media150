@@ -94,7 +94,7 @@ const scenes = {
   options: {
     image: "options.png",
     hotspots: [
-      { x: 9,  y: 31, w: 25, h: 65, goTo: "whats_that",   label: "What's that?" },
+      { x: 9,  y: 31, w: 25, h: 65, goTo: "whats_that",   label: "What's that?", strike: 1 },
       { x: 41, y: 29, w: 24, h: 66, goTo: "apple_pie",    label: "You should make apple pie" },
       { x: 73, y: 29, w: 25, h: 68, goTo: "did_you_eat",  label: "Wait! Did you eat?" }
     ]
@@ -139,6 +139,28 @@ const scenes = {
     ]
   },
 
+  // ---- "What's that?" branch (real photo = 1 strike, given when this card is clicked) ----
+  whats_that: {
+    image: "whats_that.png",
+    hotspots: [
+      // the painted yellow "next" arrow
+      { x: 85, y: 78, w: 15, h: 14, goTo: "whats_that_julia", label: "Next" }
+    ]
+  },
+  whats_that_julia: {
+    image: "whats_that_julia.png",
+    hotspots: [
+      { x: 76, y: 75, w: 16, h: 15, goTo: "whats_that_choice", label: "Next" }
+    ]
+  },
+  whats_that_choice: {
+    image: "whats_that_choice.png",
+    hotspots: [
+      { x: 6,  y: 75, w: 29, h: 17, goTo: "keep_tell",   label: "Keep it and tell her" },
+      { x: 57, y: 74, w: 27, h: 17, goTo: "keep_secret", label: "Keep it and don't tell her" }
+    ]
+  },
+
   // OKAY ENDING (the park photo)
   ok_ending: {
     image: "park.jpeg",
@@ -158,7 +180,7 @@ const scenes = {
   //   ]
   // },
 
-  // Still to add: whats_that, apple_pie, bad_ending
+  // Still to add: keep_tell, keep_secret, apple_pie, bad_ending
 };
 
 const game = document.getElementById("game");
