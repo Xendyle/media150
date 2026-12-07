@@ -5,27 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xendyle Media 150 Class</title>
 
-.title-box {
-    display: inline-block;
-    background: linear-gradient(
-        135deg,
-        rgba(255,255,255,0.95),
-        rgba(200,162,255,0.9)
-    );
-
-    padding: 18px 35px;
-    border-radius: 25px;
-
-    border: 3px solid white;
-
-    color: #3b2a66;
-
-    box-shadow:
-        0 0 15px white,
-        0 0 30px #c8a2ff,
-        0 0 45px #9370db;
-}
     <style>
+
+        .title-box {
+            display: inline-block;
+            background: linear-gradient(
+                135deg,
+                rgba(255,255,255,0.95),
+                rgba(200,162,255,0.9)
+            );
+
+            padding: 18px 35px;
+            border-radius: 25px;
+            border: 3px solid white;
+
+            color: #3b2a66;
+
+            box-shadow:
+                0 0 15px white,
+                0 0 30px #c8a2ff,
+                0 0 45px #9370db;
+        }
+
         body {
             color: rgb(24, 24, 60);
             margin: 20px;
@@ -35,27 +36,25 @@
             background-position: center;
             background-size: cover;
             background-attachment: fixed;
-            
-
         }
 
-       .container {
-    max-width: 850px;
-    margin: 20px auto;
-    padding: 50px;
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 50px;
 
-    background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.92);
 
-    border: 3px solid #b19cd9;
-    border-radius: 25px;
+            border: 3px solid #b19cd9;
+            border-radius: 25px;
 
-    box-shadow:
-        0 0 10px #ffffff,
-        0 0 20px #c8a2ff,
-        0 0 35px #9370db;
+            box-shadow:
+                0 0 10px #ffffff,
+                0 0 20px #c8a2ff,
+                0 0 35px #9370db;
 
-    backdrop-filter: blur(3px);
-}
+            backdrop-filter: blur(3px);
+        }
 
         .divider {
             border-top: 2px solid black;
@@ -78,6 +77,7 @@
         a:hover {
             text-decoration: underline;
         }
+
     </style>
 </head>
 
@@ -85,32 +85,33 @@
 
     <div class="container">
 
-  <h1>
-    <span class="title-box">
-        ✨ Welcome to the Webpage of Xendyle.Media150 ✨
-    </span>
-</h1>
-
+        <h1>
+            <span class="title-box">
+                ✨ Welcome to the Webpage of Xendyle.Media150 ✨
+            </span>
+        </h1>
 
         <div class="description">
             <h2>About This Page</h2>
-           <p>
-            My page explores the intersection of personal experience, storytelling with little to no words, and the search for belonging. In art, I find myself lost in how narratives shape our understanding of identity, communities, and the wider world we all share. I find constant inspiration in everyday moments, from family responsibilities and cultural roots to the quiet spaces around the corner.
-        </p>
 
-        <p>
-            Through all of this, my pages examine themes of movement, aspiration, and the threads of human connection. I am particularly interested in how ordinary experiences can reveal larger social and emotional truths. Whether through writing or visual storytelling, I seek to create pieces that are both deeply personal and universally relatable.
-        </p>
- <p>
-           I am curious and love to understand different perspectives, asking and interpreting things in many ways. By blending observation with imagination, I try to make things that promotes empathy as well as conversation in everything. All in all, I view art as a tool to make sense of the world and to connect with others through our shared hopes and lived experiences.
-        </p>
+            <p>
+                My page explores the intersection of personal experience, storytelling with little to no words, and the search for belonging. In art, I find myself lost in how narratives shape our understanding of identity, communities, and the wider world we all share. I find constant inspiration in everyday moments, from family responsibilities and cultural roots to the quiet spaces around the corner.
+            </p>
 
+            <p>
+                Through all of this, my pages examine themes of movement, aspiration, and the threads of human connection. I am particularly interested in how ordinary experiences can reveal larger social and emotional truths. Whether through writing or visual storytelling, I seek to create pieces that are both deeply personal and universally relatable.
+            </p>
+
+            <p>
+                I am curious and love to understand different perspectives, asking and interpreting things in many ways. By blending observation with imagination, I try to make things that promote empathy as well as conversation. All in all, I view art as a tool to make sense of the world and to connect with others through our shared hopes and lived experiences.
+            </p>
         </div>
 
         <div class="divider"></div>
 
         <h1>(っ◔◡◔)っ ♥ Homework Pages ♥</h1>
-<div class="divider"></div>
+
+        <div class="divider"></div>
 
         <h2>Homework</h2>
 
@@ -136,11 +137,9 @@
         </ol>
 
         <ol>
-       <li><a href="Picnic-Panic.html">Picnic Panic</a></li>
-</ol>
+            <li><a href="Picnic-Panic.html">Picnic Panic</a></li>
+        </ol>
 
-
-</a>
     </div>
 
 </body>
