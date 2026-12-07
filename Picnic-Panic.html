@@ -231,8 +231,9 @@ function show(id) {
 document.getElementById("back").addEventListener("click", () => { msg.style.display = "none"; });
 
 // start
-img.src = scenes.title.image;
-show("title");
+// add ?scene=ok_ending to the address to jump straight to any scene (handy for testing)
+const startScene = new URLSearchParams(location.search).get("scene");
+show(scenes[startScene] ? startScene : "title");
 </script>
 </body>
 </html>
