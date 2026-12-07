@@ -97,13 +97,22 @@ const scenes = {
     image: "pancakes.jpeg",
     hotspots: [
       // no painted button on this art, so there's a Next button in the bottom-right
-      { x: 80, y: 87, w: 14, h: 8, goTo: "after_pancakes", text: "Next ▶" }
+      { x: 80, y: 87, w: 14, h: 8, goTo: "late", text: "Next ▶" }
     ]
   },
   eggs_toast: {
     image: "eggs_toast.jpeg",
     hotspots: [
-      { x: 80, y: 87, w: 14, h: 8, goTo: "after_eggs_toast", text: "Next ▶" }
+      { x: 80, y: 87, w: 14, h: 8, goTo: "late", text: "Next ▶" }
+    ]
+  },
+
+  // both breakfast choices lead here
+  late: {
+    image: "late.jpeg",
+    hotspots: [
+      // the painted yellow "next" arrow
+      { x: 76, y: 75, w: 15, h: 14, goTo: "after_late", label: "Next" }
     ]
   }
 
@@ -117,7 +126,7 @@ const scenes = {
   //   ]
   // },
 
-  // Still to add: whats_that, apple_pie, after_pancakes, after_eggs_toast, then the endings
+  // Still to add: whats_that, apple_pie, after_late, then the endings
 };
 
 const game = document.getElementById("game");
