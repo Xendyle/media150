@@ -278,8 +278,16 @@ const scenes = {
   // (change max: 1 to max: 2 if it should take 3 strikes instead)
   outfit_check: {
     routeByStrikes: [
-      { max: 1,  goTo: "bring_more" },   // 0-1 strikes: normal Julia (screen not built yet)
+      { max: 1,  goTo: "bring_more" },   // 0-1 strikes: normal Julia
       { max: 99, goTo: "new_outfit" }    // 2+ strikes: hat and outfit
+    ]
+  },
+  // 0-1 strikes: normal Julia, then the same baskets screen
+  bring_more: {
+    image: "bring_more.jpeg",
+    hotspots: [
+      // the painted yellow "next" arrow
+      { x: 77, y: 58, w: 16, h: 13, goTo: "baskets", label: "Next" }
     ]
   },
   new_outfit: {
@@ -298,12 +306,49 @@ const scenes = {
   baskets: {
     image: "baskets.png",
     hotspots: [
-      { x: 7,  y: 24, w: 41, h: 55, goTo: "real_basket",  label: "Left basket (real photo)", strike: 1 },
-      { x: 51, y: 28, w: 37, h: 46, goTo: "drawn_basket", label: "Right basket (hand-drawn)" }
+      { x: 7,  y: 24, w: 41, h: 55, goTo: "real_basket_check",  label: "Left basket (real photo)", strike: 1 },
+      { x: 51, y: 28, w: 37, h: 46, goTo: "pack_drawn", label: "Right basket (hand-drawn)" }
     ]
   },
 
-  // ---- Left (real) basket: the world breaks, ending in the Bad Ending ----
+  // Real basket: the strike is added first, then this check runs.
+  // 0-2 strikes: Julia just packs the bag.  3 or more: the world breaks (Bad Ending chain below).
+  real_basket_check: {
+    routeByStrikes: [
+      { max: 2,  goTo: "pack_real" },
+      { max: 99, goTo: "real_basket" }
+    ]
+  },
+
+  // ---- Julia packs the bag, then glitch, then "Huh? That's weird.", then the Good Ending ----
+  pack_real: {
+    image: "pack_real.png",
+    hotspots: [ { x: 75, y: 78, w: 15, h: 11, goTo: "glitch_real", arrow: true, label: "Next" } ]
+  },
+  glitch_real: {
+    image: "glitch_real.jpeg",
+    hotspots: [ { x: 75, y: 78, w: 15, h: 11, goTo: "huh", arrow: true, label: "Next" } ]
+  },
+  pack_drawn: {
+    image: "pack_drawn.png",
+    hotspots: [ { x: 75, y: 78, w: 15, h: 11, goTo: "glitch_drawn", arrow: true, label: "Next" } ]
+  },
+  glitch_drawn: {
+    image: "glitch_drawn.png",
+    hotspots: [ { x: 75, y: 78, w: 15, h: 11, goTo: "huh", arrow: true, label: "Next" } ]
+  },
+  huh: {
+    image: "huh.png",
+    hotspots: [ { x: 77, y: 76, w: 15, h: 13, goTo: "good_ending", label: "Next" } ]
+  },
+  // GOOD ENDING: blank for now. When your art is ready, replace  blank: true  with  image: "good_ending.png"
+  good_ending: {
+    blank: true,
+    labels: [ { x: 0, y: 40, w: 100, h: 20, text: "Good Ending", size: 9, color: "#000" } ],
+    hotspots: []
+  },
+
+  // ---- Left (real) basket with 3+ strikes: the world breaks, ending in the Bad Ending ----
   real_basket: {
     image: "real_basket.png",
     hotspots: [ { x: 75, y: 78, w: 15, h: 11, goTo: "real_basket_scared", arrow: true, label: "Next" } ]
@@ -345,7 +390,7 @@ const scenes = {
   //   ]
   // },
 
-  // Still to add: left_apple, bring_more (normal Julia), drawn_basket, apple_pie, bad_ending
+  // Still to add: left_apple, apple_pie, bad_ending
 };
 
 const game = document.getElementById("game");
@@ -370,6 +415,9 @@ const ARROW_SVG = '<svg viewBox="0 0 112 61" xmlns="http://www.w3.org/2000/svg" 
   '<text x="33" y="37" text-anchor="middle" font-size="22" font-weight="700" font-style="italic" fill="#000" ' +
   'font-family="Comic Sans MS, Chalkboard SE, Segoe Print, sans-serif">next</text></svg>';
 
+// a plain white 4:3 picture, used by scenes with  blank: true  (placeholders until you make the art)
+const BLANK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#ffffff"/></svg>');
+
 let toastTimer;
 function showToast(text) {
   toast.textContent = text;
@@ -389,7 +437,7 @@ function show(id) {
   setTimeout(() => {
     previous = current; current = id;
     toast.style.display = "none";
-    img.src = scene.image;
+    img.src = scene.blank ? BLANK_IMG : scene.image;
     game.querySelectorAll(".hotspot, .dialogue, .heading, .label").forEach(h => h.remove());
     (scene.labels || []).forEach(l => {
       const d = document.createElement("div");
