@@ -118,7 +118,7 @@ const scenes = {
     image: "options.png",
     hotspots: [
       { x: 9,  y: 31, w: 25, h: 65, goTo: "whats_that",   label: "What's that?", strike: 1 },
-      { x: 41, y: 29, w: 24, h: 66, goTo: "apple_pie",    label: "You should make apple pie" },
+      { x: 41, y: 29, w: 24, h: 66, goTo: "cookies_great",    label: "You should make apple pie" },
       { x: 73, y: 29, w: 25, h: 68, goTo: "did_you_eat",  label: "Wait! Did you eat?" }
     ]
   },
@@ -251,7 +251,7 @@ const scenes = {
   apples: {
     image: "apples.png",
     hotspots: [
-      { x: 25, y: 33, w: 18, h: 25, goTo: "left_apple", label: "Left apple (hand-drawn)" },
+      { x: 25, y: 33, w: 18, h: 25, goTo: "outfit_check", label: "Left apple (hand-drawn)" },
       { x: 48, y: 26, w: 21, h: 33, goTo: "real_pie", label: "Right apple (real photo)", strike: 1 },
       // the painted "next" arrow is blocked until the player picks an apple
       { x: 85, y: 79, w: 15, h: 13, message: "Go back and press an apple!", label: "Next (blocked)" }
@@ -390,7 +390,6 @@ const scenes = {
   //   ]
   // },
 
-  // Still to add: left_apple, apple_pie, bad_ending
 };
 
 const game = document.getElementById("game");
