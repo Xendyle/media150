@@ -8,7 +8,7 @@
   html, body { margin: 0; background: #1c1c1c; }
   body { min-height: 100vh; display: flex; }
   #wrap { width: min(100vw, 900px); margin: auto; }
-  #game { position: relative; width: 100%; line-height: 0; }
+  #game { position: relative; width: 100%; line-height: 0; container-type: inline-size; }
   #scene { width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
   .hotspot { position: absolute; cursor: pointer; border-radius: 12px;
              transition: box-shadow .15s, background .15s; }
@@ -34,6 +34,9 @@
              color: #000; pointer-events: none; }
   #below { display: none; margin: 0; padding: 18px 20px 28px; color: #fff; white-space: pre-wrap; line-height: 1.5;
            font: clamp(16px, 2.6vw, 22px)/1.5 "Comic Sans MS", "Chalkboard SE", "Segoe Print", sans-serif; }
+  .label { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+           text-align: center; white-space: pre; pointer-events: none; padding: 0;
+           font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", sans-serif; line-height: 1.05; font-weight: 600; }
   #hud { position: absolute; top: 2%; left: 2%; z-index: 5; pointer-events: none; line-height: 1;
          font: 700 clamp(16px, 3vw, 26px) "Comic Sans MS", "Chalkboard SE", sans-serif;
          color: #fff; background: rgba(0,0,0,.55); padding: 6px 12px; border-radius: 10px; display: none; }
@@ -68,6 +71,10 @@
 // HEADING + TEXT BELOW THE PICTURE (used for endings):
 //  - heading: "Okay Ending"   draws a title box on top of the picture
 //  - below: "your text"       shows writing underneath the picture (\n for a new line)
+//
+// BIGGER LABELS ON TOP OF PAINTED TEXT:
+//  - labels: [{ x, y, w, h, text, size, bg, color, border }]  draws a box with your own text over the picture.
+//    size is the text size as a % of the picture width. Use \n for a new line.
 //
 // STRIKES:
 //  - add  strike: 1  to any hotspot that should give the player a strike (e.g. the real-photo choice)
@@ -155,9 +162,15 @@ const scenes = {
   },
   whats_that_choice: {
     image: "whats_that_choice.png",
+    // bigger text drawn over the small painted words
+    labels: [
+      { x: 28.8, y: 60.6, w: 42.4, h: 12.4, text: "Pick an option", size: 5.2, bg: "#7f4421", color: "#1d0e05", border: "3px solid #000" },
+      { x: 5.3,  y: 73.2, w: 42.8, h: 18.7, text: "Keep it and\ntell her",        size: 5, bg: "#ced0d3", border: "3px solid #000" },
+      { x: 50.4, y: 73.2, w: 42.8, h: 18.7, text: "Keep it and\ndon't tell her", size: 5, bg: "#ced0d3", border: "3px solid #000" }
+    ],
     hotspots: [
-      { x: 6,  y: 75, w: 29, h: 17, goTo: "keep_tell",   label: "Keep it and tell her" },
-      { x: 57, y: 74, w: 27, h: 17, goTo: "keep_secret", label: "Keep it and don't tell her" }
+      { x: 5.3,  y: 73.2, w: 42.8, h: 18.7, goTo: "keep_tell",   label: "Keep it and tell her" },
+      { x: 50.4, y: 73.2, w: 42.8, h: 18.7, goTo: "keep_secret", label: "Keep it and don't tell her" }
     ]
   },
 
@@ -210,7 +223,19 @@ function show(id) {
   setTimeout(() => {
     previous = current; current = id;
     img.src = scene.image;
-    game.querySelectorAll(".hotspot, .dialogue, .heading").forEach(h => h.remove());
+    game.querySelectorAll(".hotspot, .dialogue, .heading, .label").forEach(h => h.remove());
+    (scene.labels || []).forEach(l => {
+      const d = document.createElement("div");
+      d.className = "label";
+      d.textContent = l.text;
+      Object.assign(d.style, {
+        left: l.x + "%", top: l.y + "%", width: l.w + "%", height: l.h + "%",
+        fontSize: (l.size || 4) + "cqw", color: l.color || "#000",
+        background: l.bg || "transparent",
+        border: l.border || "none", borderRadius: "10px"
+      });
+      game.appendChild(d);
+    });
     if (scene.heading) {
       const t = document.createElement("div");
       t.className = "heading";
