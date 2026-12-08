@@ -8,7 +8,7 @@
   html, body { margin: 0; background: #1c1c1c; }
   body { min-height: 100vh; display: flex; }
   #wrap { width: min(100vw, 900px); margin: auto; }
-  #game { position: relative; width: 100%; line-height: 0; container-type: inline-size; }
+  #game { position: relative; width: 100%; line-height: 0; }
   #scene { width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
   .hotspot { position: absolute; cursor: pointer; border-radius: 12px;
              transition: box-shadow .15s, background .15s; }
@@ -417,6 +417,24 @@ const ARROW_SVG = '<svg viewBox="0 0 112 61" xmlns="http://www.w3.org/2000/svg" 
 // a plain white 4:3 picture, used by scenes with  blank: true  (placeholders until you make the art)
 const BLANK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#ffffff"/></svg>');
 
+// keep label text sized to the picture when the window changes size
+window.addEventListener("resize", () => {
+  game.querySelectorAll(".label").forEach(d => { d.style.fontSize = (d.dataset.size / 100 * game.clientWidth) + "px"; });
+});
+
+// If a picture can't be found, say which one instead of showing a black screen
+const missing = document.createElement("div");
+missing.style.cssText = "position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;display:none;max-width:90vw;" +
+  "background:#b00020;color:#fff;font:600 16px/1.4 sans-serif;padding:12px 16px;border-radius:10px;text-align:center;";
+document.body.appendChild(missing);
+img.addEventListener("error", () => {
+  const src = decodeURIComponent(img.getAttribute("src") || "");
+  if (src.startsWith("data:")) return;
+  missing.textContent = "Missing picture: " + src + " (upload it to GitHub next to index.html. The name must match exactly, including capital letters.)";
+  missing.style.display = "block";
+});
+img.addEventListener("load", () => { missing.style.display = "none"; });
+
 let toastTimer;
 function showToast(text) {
   toast.textContent = text;
@@ -444,10 +462,12 @@ function show(id) {
       d.textContent = l.text;
       Object.assign(d.style, {
         left: l.x + "%", top: l.y + "%", width: l.w + "%", height: l.h + "%",
-        fontSize: (l.size || 4) + "cqw", color: l.color || "#000",
+        color: l.color || "#000",
         background: l.bg || "transparent",
         border: l.border || "none", borderRadius: "10px"
       });
+      d.dataset.size = l.size || 4;
+      d.style.fontSize = (d.dataset.size / 100 * game.clientWidth) + "px";
       game.appendChild(d);
     });
     if (scene.heading) {
