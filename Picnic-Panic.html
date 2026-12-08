@@ -37,6 +37,13 @@
   .label { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
            text-align: center; white-space: pre; pointer-events: none; padding: 0;
            font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", sans-serif; line-height: 1.05; font-weight: 600; }
+  #toast { position: absolute; left: 50%; top: 8%; transform: translateX(-50%); z-index: 6; display: none;
+           max-width: 86%; text-align: center; background: #fff; color: #000; border: 4px solid #000; border-radius: 14px;
+           padding: .5em 1em; pointer-events: none; line-height: 1.2;
+           font: 700 clamp(16px, 3.4vw, 30px)/1.2 "Comic Sans MS", "Chalkboard SE", "Segoe Print", sans-serif; }
+  .hotspot.arrowbtn { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0; }
+  .hotspot.arrowbtn svg { width: 100%; height: 100%; display: block; transition: filter .15s; }
+  .hotspot.arrowbtn:hover svg, .hotspot.arrowbtn:focus-visible svg { filter: brightness(1.12) drop-shadow(0 0 4px rgba(255,255,255,.95)); }
   #hud { position: absolute; top: 2%; left: 2%; z-index: 5; pointer-events: none; line-height: 1;
          font: 700 clamp(16px, 3vw, 26px) "Comic Sans MS", "Chalkboard SE", sans-serif;
          color: #fff; background: rgba(0,0,0,.55); padding: 6px 12px; border-radius: 10px; display: none; }
@@ -55,6 +62,7 @@
 <div id="game">
   <img id="scene" alt="">
   <div id="hud"></div>
+  <div id="toast"></div>
   <div id="fade"></div>
   <div id="msg"><div>This scene isn't built yet!<br><button id="back">Go back</button></div></div>
 </div>
@@ -76,8 +84,16 @@
 //  - labels: [{ x, y, w, h, text, size, bg, color, border }]  draws a box with your own text over the picture.
 //    size is the text size as a % of the picture width. Use \n for a new line.
 //
+// DRAWN NEXT ARROW:
+//  - add  arrow: true  to a hotspot to draw a yellow "next" arrow there (for pictures that don't have one painted in).
+//
+// BLOCKED BUTTONS:
+//  - add  message: "text"  to a hotspot and clicking it just pops up that message (it doesn't change scenes).
+//    Handy for a painted "next" button that shouldn't work yet.
+//
 // STRIKES:
 //  - add  strike: 1  to any hotspot that should give the player a strike (e.g. the real-photo choice)
+//    use  strike: -1  to take a strike away (it never goes below 0)
 //  - a scene with  routeByStrikes  isn't shown; it sends the player to an ending based on their strikes.
 //    It picks the first entry where strikes <= max. See the example at the bottom of the scenes list.
 //  - add  restart: true  to a "play again" hotspot to reset strikes to 0.
@@ -170,8 +186,144 @@ const scenes = {
     ],
     hotspots: [
       { x: 5.3,  y: 73.2, w: 42.8, h: 18.7, goTo: "keep_tell",   label: "Keep it and tell her" },
-      { x: 50.4, y: 73.2, w: 42.8, h: 18.7, goTo: "keep_secret", label: "Keep it and don't tell her" }
+      { x: 50.4, y: 73.2, w: 42.8, h: 18.7, goTo: "cookies", label: "Keep it and don't tell her" }
     ]
+  },
+
+  // "Keep it and tell her" -> Julia's reply -> then joins the cookies scene
+  keep_tell: {
+    image: "keep_tell.jpeg",
+    hotspots: [
+      // the painted yellow "next" arrow
+      { x: 79, y: 58, w: 15, h: 14, goTo: "cookies", label: "Next" }
+    ]
+  },
+  // "Keep it and don't tell her" goes straight here (the tell-her path joins here too)
+  cookies: {
+    image: "cookies.jpeg",
+    hotspots: [
+      { x: 76, y: 75, w: 15, h: 14, goTo: "cookies_choice", label: "Next" }
+    ]
+  },
+
+  // ---- Cookies choice: left (hand-drawn box) = no strike, right (real photo box) = 1 strike ----
+  cookies_choice: {
+    image: "cookies_choice.png",
+    hotspots: [
+      { x: 28, y: 33, w: 20, h: 45, goTo: "cookies_great", label: "Left box (hand-drawn)" },
+      { x: 49, y: 31, w: 20, h: 47, goTo: "cookies_weird", label: "Right box (real photo)", strike: 1 }
+    ]
+  },
+  // after the RIGHT (real photo) box
+  cookies_weird: {
+    image: "cookies_weird.jpeg",
+    hotspots: [
+      // the painted yellow "next" arrow
+      { x: 78, y: 59, w: 15, h: 13, goTo: "weird_choice", label: "Next" }
+    ]
+  },
+  // after the LEFT box
+  cookies_great: {
+    image: "cookies_great.png",
+    hotspots: [
+      { x: 77, y: 60, w: 15, h: 11, goTo: "apples", label: "Next" }
+    ]
+  },
+
+  // After "Weird. This looks different..." the player chooses what to do with the box
+  weird_choice: {
+    image: "weird_choice.png",
+    hotspots: [
+      { x: 10, y: 40, w: 40, h: 34, goTo: "cookies_great",  label: "Maybe it's just new packaging (keep it)" },
+      { x: 56, y: 39, w: 32, h: 33, goTo: "new_box", label: "It's probably expired (throw it out)", strike: -1 }
+    ]
+  },
+
+  // Throwing the box out: Julia finds a new one and the player's strike goes away (strike: -1 above)
+  new_box: {
+    image: "new_box.jpeg",
+    hotspots: [
+      { x: 78, y: 58, w: 15, h: 13, goTo: "cookies_great", label: "Next" }
+    ]
+  },
+
+  // ---- Apples: left (hand-drawn) = no strike, right (real photo) = 1 strike ----
+  apples: {
+    image: "apples.png",
+    hotspots: [
+      { x: 25, y: 33, w: 18, h: 25, goTo: "left_apple", label: "Left apple (hand-drawn)" },
+      { x: 48, y: 26, w: 21, h: 33, goTo: "real_pie", label: "Right apple (real photo)", strike: 1 },
+      // the painted "next" arrow is blocked until the player picks an apple
+      { x: 85, y: 79, w: 15, h: 13, message: "Go back and press an apple!", label: "Next (blocked)" }
+    ]
+  },
+
+  // After the RIGHT (real photo) apple
+  real_pie: {
+    image: "real_pie.png",
+    hotspots: [
+      // the painted yellow "next" arrow
+      { x: 85, y: 79, w: 15, h: 13, goTo: "real_pie_julia", label: "Next" }
+    ]
+  },
+
+  real_pie_julia: {
+    image: "real_pie_julia.jpeg",
+    hotspots: [
+      { x: 76, y: 76, w: 15, h: 13, goTo: "outfit_check", label: "Next" }
+    ]
+  },
+
+  // ---- Outfit check: with 2 or more strikes Julia gains the hat and outfit ----
+  // (change max: 1 to max: 2 if it should take 3 strikes instead)
+  outfit_check: {
+    routeByStrikes: [
+      { max: 1,  goTo: "bring_more" },   // 0-1 strikes: normal Julia (screen not built yet)
+      { max: 99, goTo: "new_outfit" }    // 2+ strikes: hat and outfit
+    ]
+  },
+  new_outfit: {
+    image: "new_outfit.jpeg",
+    hotspots: [
+      { x: 76, y: 76, w: 15, h: 13, goTo: "bring_more_hat", label: "Next" }
+    ]
+  },
+  bring_more_hat: {
+    image: "bring_more_hat.jpeg",
+    hotspots: [
+      { x: 76, y: 76, w: 15, h: 12, goTo: "baskets", label: "Next" }
+    ]
+  },
+  // Baskets: left (real photo) = 1 strike, right (hand-drawn) = no strike
+  baskets: {
+    image: "baskets.png",
+    hotspots: [
+      { x: 7,  y: 24, w: 41, h: 55, goTo: "real_basket",  label: "Left basket (real photo)", strike: 1 },
+      { x: 51, y: 28, w: 37, h: 46, goTo: "drawn_basket", label: "Right basket (hand-drawn)" }
+    ]
+  },
+
+  // ---- Left (real) basket: the world breaks, ending in the Bad Ending ----
+  real_basket: {
+    image: "real_basket.png",
+    hotspots: [ { x: 75, y: 78, w: 15, h: 11, goTo: "real_basket_scared", arrow: true, label: "Next" } ]
+  },
+  real_basket_scared: {
+    image: "real_basket_scared.jpeg",
+    hotspots: [ { x: 75, y: 78, w: 15, h: 11, goTo: "glitch", arrow: true, label: "Next" } ]
+  },
+  glitch: {
+    image: "glitch.png",
+    hotspots: [ { x: 80, y: 84, w: 15, h: 11, goTo: "glitch_stop", arrow: true, label: "Next" } ]
+  },
+  glitch_stop: {
+    image: "glitch_stop.jpeg",
+    hotspots: [ { x: 78, y: 80, w: 16, h: 12, goTo: "bad_ending", arrow: true, label: "Next" } ]
+  },
+  // BAD ENDING: the "Credits page" link in the picture takes the player back to the start and resets strikes
+  bad_ending: {
+    image: "bad_ending.png",
+    hotspots: [ { x: 2.8, y: 88, w: 20, h: 10, goTo: "title", restart: true, label: "Credits page" } ]
   },
 
   // OKAY ENDING (the park photo)
@@ -193,7 +345,7 @@ const scenes = {
   //   ]
   // },
 
-  // Still to add: keep_tell, keep_secret, apple_pie, bad_ending
+  // Still to add: left_apple, bring_more (normal Julia), drawn_basket, apple_pie, bad_ending
 };
 
 const game = document.getElementById("game");
@@ -206,10 +358,24 @@ if (location.search.includes("debug")) game.classList.add("debug");
 
 const hud = document.getElementById("hud");
 const below = document.getElementById("below");
+const toast = document.getElementById("toast");
 function updateHud(pop) {
   hud.style.display = strikes > 0 ? "block" : "none";
   hud.textContent = "Strikes: " + "✖".repeat(strikes);
   if (pop) { hud.classList.remove("pop"); void hud.offsetWidth; hud.classList.add("pop"); }
+}
+
+const ARROW_SVG = '<svg viewBox="0 0 112 61" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">' +
+  '<polygon points="4,17 62,17 62,3 108,30 62,57 62,43 4,43" fill="#d8c423" stroke="#000" stroke-width="3" stroke-linejoin="round"/>' +
+  '<text x="33" y="37" text-anchor="middle" font-size="22" font-weight="700" font-style="italic" fill="#000" ' +
+  'font-family="Comic Sans MS, Chalkboard SE, Segoe Print, sans-serif">next</text></svg>';
+
+let toastTimer;
+function showToast(text) {
+  toast.textContent = text;
+  toast.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.style.display = "none"; }, 2600);
 }
 
 function show(id) {
@@ -222,6 +388,7 @@ function show(id) {
   fade.classList.add("on");
   setTimeout(() => {
     previous = current; current = id;
+    toast.style.display = "none";
     img.src = scene.image;
     game.querySelectorAll(".hotspot, .dialogue, .heading, .label").forEach(h => h.remove());
     (scene.labels || []).forEach(l => {
@@ -259,14 +426,22 @@ function show(id) {
         border: "none", background: "transparent", padding: 0
       });
       if (h.nohover) b.style.boxShadow = "none";
+      if (h.arrow) {
+        b.classList.add("arrowbtn");
+        b.innerHTML = ARROW_SVG;
+      }
       if (h.text) {
         b.classList.add("textbtn");
         b.textContent = h.text;
         b.style.border = ""; b.style.background = "";
       }
       b.addEventListener("click", () => {
+        if (h.message) { showToast(h.message); return; }
         if (h.restart) { strikes = 0; updateHud(false); }
-        if (h.strike) { strikes += h.strike; updateHud(true); }
+        if (h.strike) {
+          strikes = Math.max(0, strikes + h.strike);
+          updateHud(h.strike > 0);
+        }
         show(h.goTo);
       });
       game.appendChild(b);
