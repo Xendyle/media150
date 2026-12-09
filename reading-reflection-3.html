@@ -16,21 +16,29 @@
             padding: 20px;
         }
 
-        .container {
-            max-width: 900px;
+        .layout {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
             margin: auto;
+            align-items: flex-start;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .container {
             padding: 40px;
-
             background: rgba(255, 250, 250, 0.94);
-
             border: 4px solid #cc2134;
             border-radius: 25px;
-
             box-shadow:
                 0 0 10px #ffffff,
                 0 0 20px #cc2134,
                 0 0 40px #cc2134,
                 0 0 60px rgba(204, 33, 52, 0.5);
+            backdrop-filter: blur(3px);
         }
 
         h1 {
@@ -53,77 +61,141 @@
             display: inline-block;
             margin-top: 20px;
             padding: 12px 24px;
-
             background: #cc2134;
             color: white;
-
             text-decoration: none;
             border-radius: 12px;
-
             box-shadow:
                 0 0 10px #cc2134,
                 0 0 20px rgba(204, 33, 52, 0.5);
+            transition: 0.3s;
         }
 
         .home-button:hover {
             background: #a91b2a;
+            transform: translateY(-2px);
+        }
+
+        .sidebar {
+            width: 220px;
+        }
+
+        .sidebar-box {
+            background: rgba(255,255,255,0.85);
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #cc2134;
+            box-shadow:
+                0 0 10px #ffffff,
+                0 0 15px #cc2134,
+                0 0 25px rgba(204,33,52,0.4);
+            backdrop-filter: blur(3px);
+        }
+
+        .sidebar-box h3 {
+            text-align: center;
+            color: #cc2134;
+            margin-top: 0;
+        }
+
+        .sidebar-box ul {
+            padding-left: 20px;
+        }
+
+        .sidebar-box a {
+            color: #cc2134;
+            text-decoration: none;
+        }
+
+        .sidebar-box a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 800px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+<div class="layout">
 
-        <h1>❤️ Reading Reflection 3 ❤️</h1>
+    <div class="main-content">
 
-        <h2> Reflection on Heela: “My Stolen Future” (Motherhood in Crisis) </h2>
+        <div class="container">
 
-        <p>
-In Heela’s story, “My Stolen Future,” drawing has a big part in helping readers and people 
-understand the emotional and social impact of teenage pregnancy particularly in Sierra Leone. 
-This story has text, photographs, and a mix of many visuals. The illustrations help create a 
-unique visual experience that lets readers connect more deeply with Heela’s personal thoughts, 
-fears, and memories. The scenes highlight emotions and experiences that would be very hard to 
-understand by just reading it like a memoir book or text. For example, it shows times of 
-isolation, anxiety, and the loss of the opportunity of education symbolically, helping readers 
-imagine what the main character in this story, Heela, felt rather than just stating the facts of what 
-happened to her. 
-The illustrations differ significantly from the videos. The photographs give a documentary 
-styletype of evidence of real people, places, and living conditions. They create credibility and 
-remind readers that these events that are described are in fact real. But the photographs and 
-videos are stuck or trapped to specific moments captured by a camera lens and batteries. 
-Drawings, on the other hand, can show memories, emotions, dreams, and experiences that were 
-never taken by a camera. They often use color, composition, and visual symbolism to represent 
-feelings such as fear, sadness, or hope. In Heela’s story, the illustrations create a more intimate 
-view of her experiences as a young girl whose future changed because of pregnancy. The visual 
-style also softens some of the harsh realities while still having the seriousness, making the story 
-accessible to a wider audience. 
-Compared with just text alone, drawings help the readers be deeper in emotionally in the story 
-and help visualize situations that might feel distant or abstract if it was just written down. A 
-written version of emotional struggles would force readers to imagine the scene for themselves, 
-but drawings automatically give people an image so that they now have a visual context right on 
-the paper. This can help increase emotional understanding that goes beyond the barrier of 
-language. Images also take complex social issues and make them easier to understand by putting 
-together words and imagery in a way that guides the reader through the story. 
-When I compare the photos, the drawings give a bigger creative freedom. They can show many 
-things that happened in the past, private moments, or even emotional states that can't be seen 
-through a camera lens, especially in remote places. These drawings can also protect the privacy 
-as well as the dignity of vulnerable people in these situations by avoiding direct outing while still 
-bringing awareness by telling their stories, especially in a story about teenage pregnancy, trauma, 
-and hardship. The drawings let readers to focus on Heela’s humanity and emotions rather than 
-viewing her only as a subject of a news report. 
-The use of many visuals in “My Stolen Future” strengthens the storytelling by having emotional 
-depth and visual symbolism. Together with text, photography, and video it creates a better and 
-more engaging story. They help readers understand not only the facts of Heela’s experience but 
-also the emotional reality of what it means to lose opportunities and be a mother at a young age. 
-This combination of media makes the story more powerful and memorable than text or 
-photography alone.
-        </p>
+            <h1>❤️ Reading Reflection 3 ❤️</h1>
 
-        <a href="index.html" class="home-button">← Back to Home</a>
+            <h2>Reflection on Heela: “My Stolen Future” (Motherhood in Crisis)</h2>
+
+            <p>
+                In Heela's story, "My Stolen Future," drawing has a big part in helping readers and people understand the emotional and social impact of teenage pregnancy, particularly in Sierra Leone. This story has text, photographs, and a mix of many visuals. The illustrations help create a unique visual experience that lets readers connect more deeply with Heela's personal thoughts, fears, and memories.
+
+                <br><br>
+
+                The scenes highlight emotions and experiences that would be very hard to understand by just reading it like a memoir book or text. For example, it shows times of isolation, anxiety, and the loss of the opportunity of education symbolically, helping readers imagine what the main character in this story, Heela, felt rather than just stating the facts of what happened to her.
+
+                <br><br>
+
+                The illustrations differ significantly from the videos. The photographs give a documentary-style type of evidence of real people, places, and living conditions. They create credibility and remind readers that these events that are described are in fact real. But the photographs and videos are stuck to specific moments captured by a camera lens.
+
+                <br><br>
+
+                Drawings, on the other hand, can show memories, emotions, dreams, and experiences that were never taken by a camera. They often use color, composition, and visual symbolism to represent feelings such as fear, sadness, or hope. In Heela's story, the illustrations create a more intimate view of her experiences as a young girl whose future changed because of pregnancy.
+
+                <br><br>
+
+                Compared with just text alone, drawings help the readers become more emotionally involved in the story and help visualize situations that might feel distant or abstract if they were only written. A written version of emotional struggles would force readers to imagine the scene for themselves, but drawings automatically give people an image so they have visual context right on the page.
+
+                <br><br>
+
+                Images also take complex social issues and make them easier to understand by putting together words and imagery in a way that guides the reader through the story.
+
+                <br><br>
+
+                When I compare the photos, the drawings give greater creative freedom. They can show many things that happened in the past, private moments, or even emotional states that cannot be seen through a camera lens. These drawings can also protect the privacy and dignity of vulnerable people while still bringing awareness to their stories.
+
+                <br><br>
+
+                The drawings let readers focus on Heela's humanity and emotions rather than viewing her only as a subject of a news report.
+
+                <br><br>
+
+                The use of many visuals in "My Stolen Future" strengthens the storytelling by adding emotional depth and visual symbolism. Together with text, photography, and video, it creates a richer and more engaging story. They help readers understand not only the facts of Heela's experience but also the emotional reality of what it means to lose opportunities and become a mother at a young age. This combination of media makes the story more powerful and memorable than text or photography alone.
+            </p>
+
+            <a href="index.html" class="home-button">← Back to Home</a>
+
+        </div>
 
     </div>
+
+    <div class="sidebar">
+
+        <div class="sidebar-box">
+
+            <h3>📚 Reflections</h3>
+
+            <ul>
+                <li><a href="reading-reflection-1.html">Reflection 1</a></li>
+                <li><a href="reading-reflection-2.html">Reflection 2</a></li>
+                <li><a href="reading-reflection-3.html">Reflection 3</a></li>
+                <li><a href="reading-reflection-4.html">Reflection 4</a></li>
+                <li><a href="reading-reflection-5.html">Reflection 5</a></li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>
