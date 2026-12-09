@@ -16,37 +16,44 @@
             padding: 20px;
         }
 
-        .container {
-            max-width: 900px;
+        .layout {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
             margin: auto;
+            align-items: flex-start;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .container {
             padding: 40px;
-
-            background: rgba(255, 248, 248, 0.93);
-
-            border: 4px solid #722f37;
+            background: rgba(255, 250, 250, 0.94);
+            border: 4px solid #cc2134;
             border-radius: 25px;
-
             box-shadow:
                 0 0 10px #ffffff,
-                0 0 20px #8b3a3a,
-                0 0 40px #722f37;
-
+                0 0 20px #cc2134,
+                0 0 40px #cc2134,
+                0 0 60px rgba(204, 33, 52, 0.5);
             backdrop-filter: blur(3px);
         }
 
         h1 {
             text-align: center;
-            color: #722f37;
-            text-shadow: 0 0 6px rgba(114, 47, 55, 0.4);
+            color: #cc2134;
+            text-shadow: 0 0 8px rgba(204, 33, 52, 0.4);
         }
 
         h2 {
-            color: #722f37;
+            color: #cc2134;
         }
 
         p {
-            color: #2d1b1b;
-            line-height: 1.7;
+            color: #2b1a1a;
+            line-height: 1.8;
             font-size: 17px;
         }
 
@@ -54,63 +61,65 @@
             display: inline-block;
             margin-top: 20px;
             padding: 12px 24px;
-
-            background: #b02e3d;
+            background: #cc2134;
             color: white;
             text-decoration: none;
-
             border-radius: 12px;
-
             box-shadow:
-                0 0 10px #8b3a3a,
-                0 0 20px #722f37;
+                0 0 10px #cc2134,
+                0 0 20px rgba(204, 33, 52, 0.5);
+            transition: 0.3s;
         }
 
         .home-button:hover {
-            background: #8b3a3a;
+            background: #a91b2a;
+            transform: translateY(-2px);
         }
-        .layout {
-    display: flex;
-    gap: 30px;
-}
 
-.main-content {
-    flex: 1;
-}
+        .sidebar {
+            width: 220px;
+        }
 
-.sidebar {
-    width: 220px;
-}
+        .sidebar-box {
+            background: rgba(255,255,255,0.85);
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #cc2134;
+            box-shadow:
+                0 0 10px #ffffff,
+                0 0 15px #cc2134,
+                0 0 25px rgba(204,33,52,0.4);
+            backdrop-filter: blur(3px);
+        }
 
-.sidebar-box {
-    background: rgba(255,255,255,0.8);
-    padding: 15px;
-    border-radius: 15px;
-    border: 2px solid #8b3a3a;
+        .sidebar-box h3 {
+            text-align: center;
+            color: #cc2134;
+            margin-top: 0;
+        }
 
-    box-shadow:
-        0 0 10px #ffffff,
-        0 0 15px #8b3a3a;
-}
+        .sidebar-box ul {
+            padding-left: 20px;
+        }
 
-.sidebar-box h3 {
-    text-align: center;
-    color: #722f37;
-    margin-top: 0;
-}
+        .sidebar-box a {
+            color: #cc2134;
+            text-decoration: none;
+        }
 
-.sidebar-box ul {
-    padding-left: 20px;
-}
+        .sidebar-box a:hover {
+            text-decoration: underline;
+        }
 
-.sidebar-box a {
-    color: #722f37;
-    text-decoration: none;
-}
+        @media (max-width: 800px) {
+            .layout {
+                flex-direction: column;
+            }
 
-.sidebar-box a:hover {
-    text-decoration: underline;
-}
+            .sidebar {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -120,15 +129,19 @@
 
     <div class="main-content">
 
-        <h1>Reading Reflection 1</h1>
+        <div class="container">
 
-        <h2>Reading + Reflection 1: "In Plato's Cave" chapter 1 from On Photography</h2>
+            <h1>📖 Reading Reflection 1</h1>
 
-        <p>
-            <!-- Your reflection text goes here -->
-        </p>
+            <h2>Reading + Reflection 1: "In Plato's Cave" Chapter 1 from On Photography</h2>
 
-        <a href="index.html" class="home-button">← Back to Home</a>
+            <p>
+                Paste your reflection here.
+            </p>
+
+            <a href="index.html" class="home-button">← Back to Home</a>
+
+        </div>
 
     </div>
 
