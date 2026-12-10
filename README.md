@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -175,7 +174,6 @@ footer {
                     <li><a href="reading-reflection-2.html">Reading Reflection 2</a></li>
                     <li><a href="reading-reflection-3.html">Reading Reflection 3</a></li>
                     <li><a href="reading-reflection-4.html">Reading Reflection 4</a></li>
-                    <li><a href="reading-reflection-5.html">Reading Reflection 5</a></li>
                 </ol>
             </div>
 
