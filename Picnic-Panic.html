@@ -17,7 +17,7 @@
     box-shadow: 0 0 0 3px rgba(255, 255, 255, .85);
     outline: none;
   }
-  .hotspot.textbtn { background: #fff; border: 3px solid #000 !important; color: #000;
+  .hotspot.textbtn { white-space: nowrap; padding: 0; background: #fff; border: 3px solid #000 !important; color: #000;
     font: 600 clamp(14px, 2.6vw, 22px)/1 "Comic Sans MS", "Chalkboard SE", sans-serif;
     box-shadow: 3px 3px 0 rgba(0,0,0,.35); }
   .hotspot.textbtn:hover, .hotspot.textbtn:focus-visible { background: #ffe66b; box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
@@ -362,11 +362,20 @@ const scenes = {
     image: "huh.png",
     hotspots: [ { x: 77, y: 76, w: 15, h: 13, goTo: "good_ending", label: "Next" } ]
   },
-  // GOOD ENDING: blank for now. When your art is ready, replace  blank: true  with  image: "good_ending.png"
+  // GOOD ENDING (the picnic picture). The writing sits on top of the picture.
   good_ending: {
-    blank: true,
-    labels: [ { x: 0, y: 40, w: 100, h: 20, text: "Good Ending", size: 9, color: "#000" } ],
-    hotspots: [ { x: 6, y: 87, w: 26, h: 8, goTo: "title", restart: true, text: "Credits page", label: "Credits page" } ]
+    image: "good_ending.jfif",
+    heading: "Good ending",
+    labels: [
+      // 👇 EDIT THE TEXT HERE (inside the quotes) 👇
+      { x: 4, y: 31, w: 92, h: 33, wrap: true, align: "left", size: 3, weight: 500,
+        bg: "rgba(255,255,255,.88)", border: "4px solid #000",
+        text: "You kept Julia's world together. Everything she packed matched, the glitches faded, and she got to the picnic right on time. Congrats, you saved the party. Click on Credits to get back to the start." }
+    ],
+    hotspots: [
+      // takes the player back to the start and resets strikes
+      { x: 3, y: 86, w: 28, h: 10, goTo: "title", restart: true, text: "Credits page", label: "Credits page" }
+    ]
   },
   // AMAZING ENDING: no strikes at all, so no glitches. Blank for now, like the Good Ending.
   amazing_ending: {
