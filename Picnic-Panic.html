@@ -364,7 +364,7 @@ const scenes = {
   },
   // GOOD ENDING (the picnic picture). The writing sits on top of the picture.
   good_ending: {
-    image: "good_ending.jfif",
+    image: "good_ending.png",
     heading: "Good ending",
     labels: [
       // 👇 EDIT THE TEXT HERE (inside the quotes) 👇
@@ -374,15 +374,25 @@ const scenes = {
     ],
     hotspots: [
       // takes the player back to the start and resets strikes
-      { x: 3, y: 86, w: 28, h: 10, goTo: "title", restart: true, text: "Credits page", label: "Credits page" }
+      { x: 3, y: 86, w: 28, h: 10, goTo: "credits", restart: true, text: "Credits page", label: "Credits page" }
     ]
   },
-  // AMAZING ENDING: no strikes at all, so no glitches. Blank for now, like the Good Ending.
+  // AMAZING ENDING (the picnic food photo): no strikes at all, so no glitches. The writing sits on top.
   amazing_ending: {
-    blank: true,
-    labels: [ { x: 0, y: 40, w: 100, h: 20, text: "Amazing Ending", size: 9, color: "#000" } ],
-    hotspots: [ { x: 6, y: 87, w: 26, h: 8, goTo: "title", restart: true, text: "Credits page", label: "Credits page" } ]
+    image: "amazing_ending.jpeg",
+    heading: "Amazing ending",
+    labels: [
+      // 👇 EDIT THE TEXT HERE (inside the quotes) 👇
+      { x: 6, y: 28, w: 88, h: 40, wrap: true, align: "left", size: 3.8, weight: 500,
+        bg: "rgba(255,255,255,.88)", border: "4px solid #000",
+        text: "You prepared everything and got to the picnic on time. Julia had a good time with her friends. Click credits to get back to try again." }
+    ],
+    hotspots: [
+      // takes the player back to the start and resets strikes
+      { x: 6, y: 82, w: 28, h: 9, goTo: "credits", restart: true, text: "Credits page", label: "Credits page" }
+    ]
   },
+
 
   // ---- Left (real) basket with 3+ strikes: the world breaks, ending in the Bad Ending ----
   real_basket: {
@@ -404,7 +414,21 @@ const scenes = {
   // BAD ENDING: the "Credits page" link in the picture takes the player back to the start and resets strikes
   bad_ending: {
     image: "bad_ending.png",
-    hotspots: [ { x: 2.8, y: 88, w: 20, h: 10, goTo: "title", restart: true, label: "Credits page" } ]
+    hotspots: [ { x: 2.8, y: 88, w: 20, h: 10, goTo: "credits", restart: true, label: "Credits page" } ]
+  },
+
+  // ---- CREDITS (every ending's "Credits page" button leads here, then back to the start) ----
+  credits: {
+    image: "credits_bg.jpeg",
+    labels: [
+      { x: 10, y: 27, w: 80, h: 16, text: "Credits", size: 7.5, weight: 700, color: "#3b1216" },
+      // 👇 EDIT THE CREDITS HERE (inside the quotes) 👇
+      { x: 10, y: 45, w: 80, h: 11, wrap: true, text: "Created, drawn and written by Xendyle C.", size: 3.6, weight: 600, color: "#3b1216" },
+      { x: 10, y: 58, w: 80, h: 11, wrap: true, text: "For Makiya, Zahin, and Estrella.", size: 3.6, weight: 600, color: "#3b1216" }
+    ],
+    hotspots: [
+      { x: 38, y: 74, w: 24, h: 9, goTo: "title", restart: true, text: "Play again", label: "Play again" }
+    ]
   },
 
   // OKAY ENDING (the park photo). The writing sits on top of the picture.
@@ -419,7 +443,7 @@ const scenes = {
     ],
     hotspots: [
       // takes the player back to the start and resets strikes
-      { x: 6, y: 82, w: 26, h: 8, goTo: "title", restart: true, text: "Credits page", label: "Credits page" }
+      { x: 6, y: 82, w: 26, h: 8, goTo: "credits", restart: true, text: "Credits page", label: "Credits page" }
     ]
   },
 
