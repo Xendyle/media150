@@ -1,131 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xendyle Media 150 Class</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xendyle Media150</title>
 
-    <style>
-        body {
-            color: rgb(24, 24, 60);
-            margin: 20px;
-            font-family: Arial, sans-serif;
-            background-image: url("Estrella.jfif");
-            background-repeat: no-repeat;
-            background-position: center;
-            background-size: cover;
-            background-attachment: fixed;
-        }
+<style>
+body {
+    margin: 20px;
+    font-family: Arial, sans-serif;
+    color: #2c2350;
+    background-image: url("Estrella.jfif");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
 
-        .container {
-            max-width: 1000px;
-            margin: 20px auto;
-            padding: 50px;
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 40px;
+    background: rgba(255,255,255,0.92);
+    border: 3px solid #b19cd9;
+    border-radius: 25px;
+    box-shadow:
+        0 0 10px white,
+        0 0 20px #c8a2ff,
+        0 0 35px #9370db;
+}
 
-            background: rgba(255, 255, 255, 0.92);
+.main-title {
+    text-align: center;
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 40px;
+    text-shadow:
+        0 0 10px white,
+        0 0 20px #c8a2ff,
+        0 0 35px #9370db,
+        0 0 50px #9370db;
+}
 
-            border: 3px solid #b19cd9;
-            border-radius: 25px;
+.profile-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
 
-            box-shadow:
-                0 0 10px #ffffff,
-                0 0 20px #c8a2ff,
-                0 0 35px #9370db;
-        }
+.left-column {
+    flex: 3;
+    min-width: 300px;
+    line-height: 1.7;
+}
 
-        .title-box {
-            display: inline-block;
-            background: linear-gradient(
-                135deg,
-                rgba(255,255,255,0.95),
-                rgba(200,162,255,0.9)
-            );
+.right-column {
+    width: 280px;
+}
 
-            padding: 18px 35px;
-            border-radius: 25px;
-            border: 3px solid white;
+.profile-pic {
+    width: 100%;
+    border-radius: 20px;
+    border: 3px solid white;
+    margin-bottom: 20px;
+    box-shadow:
+        0 0 10px white,
+        0 0 20px #c8a2ff,
+        0 0 35px #9370db;
+}
 
-            color: #3b2a66;
+.sidebar-box {
+    background: rgba(255,255,255,0.85);
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid #c8a2ff;
+    margin-bottom: 20px;
+}
 
-            box-shadow:
-                0 0 15px white,
-                0 0 30px #c8a2ff,
-                0 0 45px #9370db;
-        }
+.sidebar-box h3 {
+    text-align: center;
+    margin-top: 0;
+    color: #4b3f72;
+}
 
-        h1 {
-            text-align: center;
-        }
+h2 {
+    color: #4b3f72;
+}
 
-        .profile-layout {
-            display: flex;
-            gap: 30px;
-            align-items: flex-start;
-        }
+a {
+    color: navy;
+    text-decoration: none;
+}
 
-        .left-column {
-            flex: 3;
-            line-height: 1.7;
-        }
+a:hover {
+    text-decoration: underline;
+}
 
-        .right-column {
-            width: 260px;
-        }
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #c8a2ff;
+    color: #4b3f72;
+}
 
-        .profile-pic {
-            width: 100%;
-            height: auto;
-            border-radius: 20px;
-            border: 3px solid white;
-            margin-bottom: 20px;
+@media (max-width: 900px) {
+    .profile-layout {
+        flex-direction: column;
+    }
 
-            box-shadow:
-                0 0 10px white,
-                0 0 20px #c8a2ff,
-                0 0 35px #9370db;
-        }
+    .right-column {
+        width: 100%;
+    }
 
-        .sidebar-box {
-            background: rgba(255,255,255,0.8);
-            padding: 15px;
-            border-radius: 15px;
-            border: 2px solid #c8a2ff;
-            margin-bottom: 20px;
-        }
-
-        .sidebar-box h3 {
-            text-align: center;
-            margin-top: 0;
-        }
-
-        a {
-            color: navy;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 2px solid #c8a2ff;
-            color: #4b3f72;
-        }
-    </style>
+    .main-title {
+        font-size: 2rem;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<h1 class="main-title">
+    ✨ Xendyle Media150 ✨
+</h1>
 
-    <h1>
-        <span class="title-box">
-            ✨ Welcome to the Webpage of Xendyle.Media150 ✨
-        </span>
-    </h1>
+<div class="container">
 
     <div class="profile-layout">
 
@@ -134,15 +136,15 @@
             <h2>About This Page</h2>
 
             <p>
-                My page explores the intersection of personal experience, storytelling with little to no words, and the search for belonging. In art, I find myself lost in how narratives shape our understanding of identity, communities, and the wider world we all share. I find constant inspiration in everyday moments, from family responsibilities and cultural roots to the quiet spaces around the corner.
+                My page explores the intersection of personal experience, storytelling with little to no words, and the search for belonging. In art, I find myself fascinated by how narratives shape our understanding of identity, communities, and the wider world we all share.
             </p>
 
             <p>
-                Through all of this, my pages examine themes of movement, aspiration, and the threads of human connection. I am particularly interested in how ordinary experiences can reveal larger social and emotional truths. Whether through writing or visual storytelling, I seek to create pieces that are both deeply personal and universally relatable.
+                Through these projects, I examine themes of movement, aspiration, and human connection. I am particularly interested in how ordinary experiences can reveal larger social and emotional truths.
             </p>
 
             <p>
-                I am curious and love to understand different perspectives, asking and interpreting things in many ways. By blending observation with imagination, I try to make things that promote empathy as well as conversation in everything. All in all, I view art as a tool to make sense of the world and to connect with others through our shared hopes and lived experiences.
+                By blending observation with imagination, I try to create work that encourages empathy, curiosity, and conversation.
             </p>
 
         </div>
@@ -190,7 +192,7 @@
     </div>
 
     <footer>
-        © 2026 𝖃𝖊𝖓𝖉𝖞𝖑𝖊.𝖒𝖊𝖉𝖎𝖆150
+        © 2026 Xendyle Media150
     </footer>
 
 </div>
