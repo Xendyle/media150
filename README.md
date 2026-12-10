@@ -10,7 +10,7 @@
             color: rgb(24, 24, 60);
             margin: 20px;
             font-family: Arial, sans-serif;
-            background-image: url("Stars.jpg");
+            background-image: url("Estrella.jfif");
             background-repeat: no-repeat;
             background-position: center;
             background-size: cover;
@@ -162,7 +162,6 @@
                     <li><a href="homework5.html">Homework 5</a></li>
                     <li><a href="homework6.html">Homework 6</a></li>
                     <li><a href="homework7.html">Homework 7</a></li>
-                    <li><a href="homework8.html">Homework 8</a></li>
                 </ol>
             </div>
 
