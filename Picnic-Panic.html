@@ -189,12 +189,19 @@ const scenes = {
       { x: 50.4, y: 73.2, w: 42.8, h: 18.7, text: "Keep it and\ndon't tell her", size: 5, bg: "#ced0d3", border: "3px solid #000" }
     ],
     hotspots: [
-      { x: 5.3,  y: 73.2, w: 42.8, h: 18.7, goTo: "keep_tell",   label: "Keep it and tell her" },
+      { x: 5.3,  y: 73.2, w: 42.8, h: 18.7, goTo: "texting",   label: "Keep it and tell her" },
       { x: 50.4, y: 73.2, w: 42.8, h: 18.7, goTo: "cookies", label: "Keep it and don't tell her" }
     ]
   },
 
-  // "Keep it and tell her" -> Julia's reply -> then joins the cookies scene
+  // "Keep it and tell her" -> the text conversation with Makiya -> Julia's reply -> then joins the cookies scene
+  texting: {
+    image: "texting.jpeg",
+    hotspots: [
+      // the painted yellow "next" arrow
+      { x: 85, y: 79, w: 15, h: 13, goTo: "keep_tell", label: "Next" }
+    ]
+  },
   keep_tell: {
     image: "keep_tell.jpeg",
     hotspots: [
