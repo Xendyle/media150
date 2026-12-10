@@ -178,7 +178,7 @@ footer {
             </div>
 
             <div class="sidebar-box">
-                <h3>🎮 Projects</h3>
+                <h3>🎮 Story Game</h3>
 
                 <ul>
                     <li><a href="Picnic-Panic.html">Picnic Panic</a></li>
