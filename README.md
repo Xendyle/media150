@@ -117,6 +117,33 @@ footer {
         font-size: 2rem;
     }
 }
+    .gallery {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.gallery h2 {
+    color: #4b3f72;
+    margin-bottom: 25px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid white;
+    box-shadow:
+        0 0 10px white,
+        0 0 20px #c8a2ff,
+        0 0 35px #9370db;
+}
 </style>
 </head>
 
@@ -189,9 +216,25 @@ footer {
 
     </div>
 
-    <footer>
-        © 2026 Xendyle Media150
-    </footer>
+ <div class="gallery">
+
+    <h2>✨ My Gallery ✨</h2>
+
+    <div class="gallery-grid">
+
+        <img src="Cielo pixelado.jfif" alt="Gallery Image 1">
+
+        <img src="Clouds.jfif" alt="Gallery Image 2">
+
+
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Xendyle Media150
+</footer>
 
 </div>
 
