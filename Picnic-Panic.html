@@ -344,7 +344,15 @@ const scenes = {
   },
   pack_drawn: {
     image: "pack_drawn.png",
-    hotspots: [ { x: 75, y: 78, w: 15, h: 11, goTo: "glitch_drawn", arrow: true, label: "Next" } ]
+    hotspots: [ { x: 75, y: 78, w: 15, h: 11, goTo: "drawn_check", arrow: true, label: "Next" } ]
+  },
+  // Hand-drawn basket: players with ZERO strikes get a normal, glitch-free ending (Amazing).
+  // Everyone else sees the glitch, then "Huh? That's weird.", then the Good Ending.
+  drawn_check: {
+    routeByStrikes: [
+      { max: 0,  goTo: "amazing_ending" },
+      { max: 99, goTo: "glitch_drawn" }
+    ]
   },
   glitch_drawn: {
     image: "glitch_drawn.png",
@@ -358,7 +366,13 @@ const scenes = {
   good_ending: {
     blank: true,
     labels: [ { x: 0, y: 40, w: 100, h: 20, text: "Good Ending", size: 9, color: "#000" } ],
-    hotspots: []
+    hotspots: [ { x: 6, y: 87, w: 26, h: 8, goTo: "title", restart: true, text: "Credits page", label: "Credits page" } ]
+  },
+  // AMAZING ENDING: no strikes at all, so no glitches. Blank for now, like the Good Ending.
+  amazing_ending: {
+    blank: true,
+    labels: [ { x: 0, y: 40, w: 100, h: 20, text: "Amazing Ending", size: 9, color: "#000" } ],
+    hotspots: [ { x: 6, y: 87, w: 26, h: 8, goTo: "title", restart: true, text: "Credits page", label: "Credits page" } ]
   },
 
   // ---- Left (real) basket with 3+ strikes: the world breaks, ending in the Bad Ending ----
