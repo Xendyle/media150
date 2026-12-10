@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Homework 7 - Xendyle Media150</title>
+    <title>Homework 7 - Animated GIFs</title>
 
     <style>
         body {
@@ -20,7 +20,7 @@
             max-width: 900px;
             margin: auto;
             padding: 40px;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255,255,255,0.9);
             border: 4px solid #c8a2ff;
             border-radius: 25px;
             box-shadow:
@@ -29,27 +29,25 @@
                 0 0 40px #9370db;
         }
 
-        h1 {
+        h1, h2 {
             text-align: center;
             color: #4b3f72;
         }
 
         .gif {
             display: block;
+            max-width: 80%;
             margin: 20px auto;
-            max-width: 100%;
-            height: auto;
             border-radius: 15px;
+            box-shadow:
+                0 0 10px white,
+                0 0 20px #c8a2ff;
         }
 
-        a {
-            color: #4b3f72;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
+        .caption {
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 40px;
         }
 
         .back-button {
@@ -58,7 +56,16 @@
             padding: 10px 20px;
             background: #9370db;
             color: white;
+            text-decoration: none;
             border-radius: 10px;
+        }
+
+        .back-button:hover {
+            background: #7d5bc7;
+        }
+
+        .button-container {
+            text-align: center;
         }
     </style>
 </head>
@@ -67,19 +74,27 @@
 
 <div class="container">
 
-    <h1>Homework 7</h1>
+    <h1>Homework 7: Animated GIFs</h1>
 
-    <img src="luigi.gif" alt="Homework GIF" class="gif">
+    <h2>Exercise 1: Blink</h2>
 
-    <p>
-        This page contains my Homework 7 assignment for Media 150.
+    <img src="blink.gif" alt="Blink Animation" class="gif">
+
+    <p class="caption">
+        Animated blinking eye created in Photoshop using frame animation.
     </p>
 
-    <p>
-        Add your homework content here.
+    <h2>Exercise 2: Cut-Up Cinema</h2>
+
+    <img src="luigi.gif" alt="Cut-Up Cinema Animation" class="gif">
+
+    <p class="caption">
+        Digital puppet animation created using Photoshop and the Puppet Warp Tool.
     </p>
 
-    <a href="index.html" class="back-button">← Return Home</a>
+    <div class="button-container">
+        <a href="index.html" class="back-button">← Return Home</a>
+    </div>
 
 </div>
 
